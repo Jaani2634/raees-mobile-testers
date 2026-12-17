@@ -204,8 +204,12 @@ class Crawler:
             xml_text = ""
         packages, fields, controls = read_view(xml_text)
         if "ERRORS SINCE LAST SCREENSHOT" in printed:
+            # Exact crash lines findings mein rakho, warna sirf title
+            # se wajah kabhi confirm nahi hoti (Raees run 3/4 lesson).
+            detail = printed.split("ERRORS SINCE LAST SCREENSHOT:", 1)[1].strip()
             self.issues.append({"title": "An error or a crash was logged", "severity": "major",
-                                "screens": [f"{self.folder.name}/{number}"], "folder": self.folder.name})
+                                "screens": [f"{self.folder.name}/{number}"], "folder": self.folder.name,
+                                "detail": detail[-4000:]})
         texts = set(re.findall(r'text="([^"]+)"', xml_text))
         self.view = {"number": number, "packages": packages, "fields": fields, "controls": controls, "texts": texts,
                      "signature": signature(fields, controls), "xml": xml_path}
